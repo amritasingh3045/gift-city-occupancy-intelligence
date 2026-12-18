@@ -4,7 +4,7 @@ An end-to-end business intelligence project analysing commercial building occupa
 
 Built using Python, REST APIs, Microsoft SQL Server and Power BI.
 
-![GIFT City Dashboard](assets/final_dashboard_ss.png)
+![GIFT City Dashboard](./assets/final_dashboard_ss.png)
 
 ## Business Problem
 
@@ -22,14 +22,12 @@ This project consolidates publicly accessible GIFT City API data into a structur
 
 ## Technology Stack
 
-| Technology | Application |
-|---|---|
-| Python | API extraction and data ingestion |
-| REST APIs | Data acquisition |
-| SQL Server | Data storage and transformation |
-| T-SQL | Analytical queries and data validation |
-| Power BI | Interactive dashboard development |
-| DAX | Dynamic KPIs and comparative analysis |
+- **Python** — API extraction and data ingestion
+- **REST APIs** — Data acquisition
+- **Microsoft SQL Server** — Data storage and transformation
+- **T-SQL** — Analytical queries and data validation
+- **Power BI** — Interactive dashboard development
+- **DAX** — Dynamic KPIs and comparative analysis
 
 ## Data Architecture
 
@@ -45,97 +43,64 @@ flowchart TD
 
 ### Database Design
 
-The database follows a three-layer architecture.
+The database follows a three-layer architecture comprising six project tables and six analytical views.
 
-| Layer | Purpose |
-|---|---|
-| Raw | API responses, execution logs and historical records |
-| Staging | Structured building, occupancy, event and news data |
-| Analytics | Business-ready views and aggregated performance metrics |
-
-The database contains six project tables and six analytical views.
+- **Raw Layer** — Stores original API responses, execution logs and historical records.
+- **Staging Layer** — Structures and transforms building, occupancy, event and news data.
+- **Analytics Layer** — Provides analytical views and aggregated performance metrics for reporting.
 
 ## Data Overview
 
-| Metric | Value |
-|---|---:|
-| API Sources | 3 |
-| Raw Records | 1,430 |
-| Occupancy Snapshots | 2 |
-| Latest Building Count | 13 |
-| Latest Commercial Units | 1,304 |
-| Commercial Zones | 2 |
+The project integrates three API sources covering building occupancy, events and news, with a total of **1,430 raw records** collected across two extraction cycles.
 
-Analysis period: 23 November 2026 – 17 December 2026.
+The latest occupancy snapshot covers **13 commercial buildings and 1,304 units** across two commercial zones, Domestic Tariff Area (DTA) and Special Economic Zone (SEZ).
+
+**Analysis Period:** 23 November 2026 – 17 December 2026
 
 ## Key Business Findings
 
 ### 1. Portfolio Occupancy Declined Despite Capacity Growth
 
-| Metric | 23 Nov 2026 | 17 Dec 2026 | Change |
-|---|---:|---:|---:|
-| Buildings | 12 | 13 | +1 |
-| Total Units | 1,293 | 1,304 | +11 |
-| Occupied Units | 1,152 | 1,149 | -3 |
-| Vacant Units | 141 | 155 | +14 |
-| Occupancy Rate | 89.10% | 88.11% | -0.98 pp |
+Between November and December 2026, the number of buildings increased from 12 to 13, while total commercial capacity expanded from 1,293 to 1,304 units.
 
-Changes in occupancy rates are calculated using unrounded values.
+Despite this expansion, occupied units decreased from 1,152 to 1,149, while vacant units increased from 141 to 155.
+
+Overall occupancy declined from **89.10% to 88.11%**, representing a decrease of 0.98 percentage points based on unrounded values.
 
 ### 2. Building-Level Capacity Changes
 
-SQL window functions identified three buildings responsible for the net inventory movement.
+A building-level investigation using SQL window functions identified three buildings responsible for the net inventory movement.
 
-| Building | Capacity Change |
-|---|---:|
-| Rajyash One | +46 |
-| FLEXONE | -29 |
-| Brigade BIFC | -6 |
-| **Net Change** | **+11** |
+- **Rajyash One** — Addition of 46 units.
+- **FLEXONE** — Reduction of 29 units.
+- **Brigade BIFC** — Reduction of 6 units.
 
-The investigation reconciled the difference between newly reported inventory and overall portfolio capacity growth.
+These changes account for the net increase of 11 commercial units and reconcile the difference between newly reported inventory and overall portfolio capacity growth.
 
 ### 3. Portfolio Composition Influenced Occupancy
 
-Occupancy across the 12 existing buildings increased from 89.10% to 89.90%.
+Occupancy across the 12 existing buildings increased from **89.10% to 89.90%**.
 
 However, the inclusion of Rajyash One, with an occupancy rate of 39.13%, reduced overall portfolio occupancy to 88.11%.
 
-Changes in reported capacity also contributed to the existing portfolio's occupancy improvement.
+Changes in reported capacity also contributed to the existing portfolio's occupancy improvement. This highlights the importance of evaluating like-for-like performance alongside aggregate occupancy metrics.
 
 ### 4. Vacancy Concentration
 
-| Building | Vacant Units | Share of Vacancy |
-|---|---:|---:|
-| GIFT Two Tower | 43 | 27.74% |
-| Rajyash One | 28 | 18.06% |
-| Savvy Pragya 2 | 25 | 16.13% |
-| Hiranandani Signature | 21 | 13.55% |
+Vacancy was concentrated across four major buildings.
 
-Four buildings accounted for approximately 75.48% of total vacant units, indicating opportunities for targeted leasing initiatives.
+- **GIFT Two Tower** — 43 vacant units (27.74%)
+- **Rajyash One** — 28 vacant units (18.06%)
+- **Savvy Pragya 2** — 25 vacant units (16.13%)
+- **Hiranandani Signature** — 21 vacant units (13.55%)
+
+Together, these buildings accounted for **75.48% of total vacant units**, indicating opportunities for targeted leasing initiatives.
 
 ## Dashboard Features
 
-- Dynamic KPI cards with historical comparisons
-- Interactive zone, building and snapshot filters
-- Building-level occupancy rankings
-- Vacancy concentration treemap
-- Capacity versus occupancy scatter plot
-- DTA and SEZ occupancy comparisons
-- Custom report-page tooltips
-- Conditional formatting and dynamic benchmarks
-- Reset filters functionality
-
-## SQL Techniques Demonstrated
-
-- Common Table Expressions (CTEs)
-- Window functions and LAG()
-- Multi-table joins
-- Conditional aggregation
-- Subqueries and NOT EXISTS
-- JSON data transformation
-- Analytical views
-- Data quality and reconciliation checks
+- Dynamic KPIs with historical comparisons and interactive filters.
+- Building-level occupancy rankings, vacancy concentration and capacity analysis.
+- Zone-level performance comparisons with custom tooltips and dynamic benchmarks.
 
 ## Business Recommendations
 
@@ -147,13 +112,11 @@ Four buildings accounted for approximately 75.48% of total vacant units, indicat
 
 ## Repository Structure
 
-| Directory | Description |
-|---|---|
-| `python/` | API extraction and SQL Server ingestion |
-| `sql/` | Database schemas, transformations and analytical views |
-| `sql/validation/` | Data validation and integrity checks |
-| `powerbi/` | Power BI dashboard |
-| `assets/` | Dashboard screenshots |
+- `python/` — API extraction and SQL Server ingestion scripts.
+- `sql/` — Database schemas, transformations and analytical views.
+- `sql/validation/` — Data validation and integrity checks.
+- `powerbi/` — Interactive Power BI dashboard.
+- `assets/` — Dashboard screenshots.
 
 ## Project Setup
 
@@ -173,7 +136,7 @@ Data extraction and dashboard refresh are performed manually.
 
 - Historical analysis is currently limited to two snapshots.
 - Reported capacity changes cannot independently establish physical inventory changes.
-- Occupancy is measured by unit count, rather than commercial floor area.
+- Occupancy is measured by unit count rather than commercial floor area.
 - Data availability and accuracy depend on the source APIs.
 
 ## Data Source
@@ -185,7 +148,5 @@ Official website: [GIFT City](https://www.giftgujarat.in/)
 ## Author
 
 **Amrita Kumari**  
-MSc Business Analytics  
-Queen's University Belfast – GIFT City Campus
 
 [GitHub](https://github.com/amritasingh3045)
